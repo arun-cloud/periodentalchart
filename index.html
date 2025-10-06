@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Periodontal Charting</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <h1>Periodontal Chart</h1>
+        <span class="subtitle">FDI 11-18 · 21-28 · 31-38 · 41-48</span>
+      </div>
+      <div class="controls" id="controls">
+        <button id="save-json" class="btn primary">Save JSON</button>
+        <label class="btn" for="load-json-input">Load JSON</label>
+        <input id="load-json-input" type="file" accept="application/json" hidden />
+        <button id="print-pdf" class="btn">Print PDF</button>
+        <button id="reset-all" class="btn danger">Reset All</button>
+        <div class="divider"></div>
+        <label class="control">
+          <span>Notation</span>
+          <select id="notation-select">
+            <option value="FDI">FDI</option>
+            <option value="Universal">Universal</option>
+            <option value="Palmer">Palmer</option>
+          </select>
+        </label>
+        <label class="control switch">
+          <input type="checkbox" id="quick-entry-toggle" />
+          <span>Quick entry</span>
+        </label>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chart-section">
+        <div id="chart-root" class="chart-root" aria-label="Periodontal chart SVG"></div>
+      </section>
+
+      <section class="grid-section">
+        <div id="grid-root" class="grid-root" aria-label="Data entry grid"></div>
+      </section>
+
+      <aside class="side-panel" id="side-panel">
+        <div class="panel-group">
+          <h3>Selected Tooth</h3>
+          <div id="selected-tooth-info" class="selected-tooth-info">None</div>
+          <label class="control textarea">
+            <span>Notes</span>
+            <textarea id="tooth-notes" rows="4" placeholder="Tooth-specific notes..."></textarea>
+          </label>
+        </div>
+        <div class="panel-group">
+          <h3>Legend</h3>
+          <ul class="legend">
+            <li><span class="legend-swatch red-line"></span> Gingival margin</li>
+            <li><span class="legend-swatch blue-line"></span> Attachment level</li>
+            <li><span class="legend-swatch blue-fill"></span> Pocket depth shading</li>
+            <li><span class="legend-swatch warn"></span> Deep pocket ≥ 6mm</li>
+            <li><span class="legend-swatch alert"></span> Pocket 4–5mm</li>
+            <li><span class="legend-swatch gray"></span> Missing tooth</li>
+            <li><span class="legend-swatch implant"></span> Implant</li>
+          </ul>
+          <p class="hint">Shift+Click a tooth to reset. Shift+Hover on Plaque/BOP to toggle.</p>
+        </div>
+        <div class="panel-group">
+          <h3>Instructions</h3>
+          <ul class="instructions">
+            <li>TAB to move to next input</li>
+            <li>Click PLAQUE/BOP headers to toggle entire row</li>
+            <li>Shift+Click headers to reset row</li>
+            <li>Values auto-calc: AL = PD − GM</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <small>For clinical documentation. Ensure values are verified before saving.</small>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
